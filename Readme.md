@@ -2,6 +2,8 @@
 
 A lightweight, self-contained **Cheat Menu mod for Mount & Blade: Warband** (Native 1.174), built and compiled natively on Debian Linux using Python 3. Designed to work seamlessly across **Steam Linux Runtime**, **Proton**, **Steam Deck**, and **Windows** without requiring external memory trainers.
 
+<img width="1280" height="720" alt="Title" src="https://github.com/user-attachments/assets/b879102a-61e6-4a26-b6bb-f6e2d9937e7f" />
+
 ## Features
 
 All options start [OFF] by default (opt-in) and can be toggled on the fly:
@@ -20,10 +22,15 @@ All options start [OFF] by default (opt-in) and can be toggled on the fly:
 - **+5,000 XP Party**: Adds 5,000 XP to all party troop stacks.
 - **+5,000 XP Companions**: Adds 5,000 XP to all companions.
 
+<img width="1623" height="911" alt="CampNewOption" src="https://github.com/user-attachments/assets/78a6c8a1-67c8-45df-af2a-f74364ab9a6e" />
+<img width="1623" height="911" alt="CampCheatMenu" src="https://github.com/user-attachments/assets/25d3087f-bdd4-4757-9412-aab8997dc9f2" />
+
 ### In-Battle Overlay (Hotkey K during combat)
 
 - Real-time HUD presentation to toggle all 7 combat features mid-battle.
 - Running Speed Multiplier (on foot): Cycle between 100%, 150%, 200%, and 300%.
+
+<img width="1623" height="911" alt="InBattleCheatMenu" src="https://github.com/user-attachments/assets/fe338d24-c524-4174-a77d-bb5984c98517" />
 
 ## Savegame Compatibility
 
