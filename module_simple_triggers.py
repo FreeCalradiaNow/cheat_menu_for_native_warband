@@ -4050,4 +4050,14 @@ simple_triggers = [
    []),
   (24,
    []),
+
+  # Hotkey 'K' on world map to open cheat menu
+  # changed trigger interval from 0 to 0.1 to avoid crashes when leaving battle to map or pressing 'K' too fast, 
+  # also map_free tests now if player is already on map
+  (0.1, [
+    (map_free),
+    (key_clicked, key_k),
+    (jump_to_menu, "mnu_custom_cheat_menu"),
+  ]),
+
 ]

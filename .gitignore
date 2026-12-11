@@ -1,1 +1,8 @@
 /ID_*.py
+# Build artifacts & local config
+ID_*.py
+__pycache__/
+*.pyc
+tag_uses.txt
+quick_strings.txt
+variables.txt

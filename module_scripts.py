@@ -895,6 +895,41 @@ scripts = [
       (try_for_range, ":party_no", centers_begin, centers_end),
         (party_set_note_available, ":party_no", 1),
       (try_end),
+
+      # Set up cheat mode variables
+      # Changed to 0 for release so everything is deactivated by default
+      (assign, "$g_cheat_god_player", 0),
+      (assign, "$g_cheat_god_horse", 0),
+      (assign, "$g_cheat_god_party", 0),
+      (assign, "$g_cheat_unbreakable_shield", 0),
+      (assign, "$g_cheat_no_stun", 0),
+      (assign, "$g_cheat_one_hit", 0),
+      (assign, "$g_cheat_inf_ammo", 0),
+      (assign, "$g_cheat_no_reload", 0),
+      (assign, "$g_cheat_speed_mult", 100),
+      (assign, "$g_cheat_super_jump", 0),
+      (assign, "$g_cheat_reserved_1", 0),
+      (assign, "$g_cheat_reserved_2", 0),
+      (assign, "$g_cheat_reserved_3", 0),
+      (assign, "$g_cheat_reserved_4", 0),
+      (assign, "$g_cheat_reserved_5", 0),
+      (assign, "$g_cheat_reserved_6", 0),
+      (assign, "$g_cheat_reserved_7", 0),
+      (assign, "$g_cheat_reserved_8", 0),
+      (assign, "$g_cheat_reserved_9", 0),
+      (assign, "$g_cheat_reserved_10", 0),
+      (assign, "$g_cheat_reserved_11", 0),
+      (assign, "$g_cheat_reserved_12", 0),
+      (assign, "$g_cheat_reserved_13", 0),
+      (assign, "$g_cheat_reserved_14", 0),
+      (assign, "$g_cheat_reserved_15", 0),
+      (assign, "$g_cheat_reserved_16", 0),
+      (assign, "$g_cheat_reserved_17", 0),
+      (assign, "$g_cheat_reserved_18", 0),
+      (assign, "$g_cheat_reserved_19", 0),
+      (assign, "$g_cheat_reserved_20", 0),
+
+
     ]),
 
   #script_game_get_use_string

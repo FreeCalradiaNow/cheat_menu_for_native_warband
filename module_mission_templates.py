@@ -1273,6 +1273,173 @@ tournament_triggers = [
        ]),
   ]
 
+god_mode_triggers = [
+  # 1. Hit logic: God Modes (Player, Horse, Party), Stun Prevention, One-Hit-Kill
+  (ti_on_agent_hit, 0, 0, [], [
+(store_trigger_param_1, ":inflicted_agent"),
+(store_trigger_param_2, ":attacker_agent"),
+(store_trigger_param_3, ":damage"),
+(agent_is_alive, ":inflicted_agent"),
+(get_player_agent_no, ":player_agent"),
+(agent_get_horse, ":player_horse", ":player_agent"),
+(agent_get_party_id, ":inflicted_party", ":inflicted_agent"),
+(agent_get_party_id, ":attacker_party", ":attacker_agent"),
+(try_begin),
+# A) Player is hit
+(eq, ":inflicted_agent", ":player_agent"),
+(try_begin),
+(eq, "$g_cheat_god_player", 1),
+(set_trigger_result, 0),
+(agent_set_hit_points, ":player_agent", 100, 0),
+(else_try),
+(eq, "$g_cheat_no_stun", 1),
+(gt, ":damage", 0),
+(store_agent_hit_points, ":cur_hp", ":player_agent", 1),
+(val_sub, ":cur_hp", ":damage"),
+(val_max, ":cur_hp", 0),
+(agent_set_hit_points, ":player_agent", ":cur_hp", 1),
+(set_trigger_result, 0),
+(try_end),
+(else_try),
+# B) Player's horse is hit
+(ge, ":player_horse", 0),
+(eq, ":inflicted_agent", ":player_horse"),
+(eq, "$g_cheat_god_horse", 1),
+(set_trigger_result, 0),
+(agent_set_hit_points, ":player_horse", 100, 0),
+(else_try),
+# C) Player's party member (or their horse) is hit
+(eq, ":inflicted_party", "p_main_party"),
+(eq, "$g_cheat_god_party", 1),
+(set_trigger_result, 0),
+(agent_set_hit_points, ":inflicted_agent", 100, 0),
+(else_try),
+# D) Enemy gets hit -> ONE-HIT-KILL (mit normalem Schaden fuer realistische Waffen-XP)
+(eq, "$g_cheat_one_hit", 1),
+(eq, ":attacker_party", "p_main_party"),
+(gt, ":damage", 0),
+(agent_set_hit_points, ":inflicted_agent", 0, 1),
+(try_end),
+]),
+
+  # 2. Unbreakable Shield (Shield damage is set to 0 if the player is hit while using a shield)
+  (ti_on_shield_hit, 0, 0, [
+(eq, "$g_cheat_unbreakable_shield", 1),
+], [
+(store_trigger_param_1, ":inflicted_agent"),
+(get_player_agent_no, ":player_agent"),
+(eq, ":inflicted_agent", ":player_agent"),
+(set_trigger_result, 0),
+]),
+
+  # 3. Infinite Ammo (Player's ammo is set to 99 every second if they have any ammo in their inventory)
+(1, 0, 0, [
+(eq, "$g_cheat_inf_ammo", 1),
+], [
+(get_player_agent_no, ":player_agent"),
+(ge, ":player_agent", 0),
+(agent_is_alive, ":player_agent"),
+(try_for_range, ":slot", 0, 4),
+(agent_get_item_slot, ":item_id", ":player_agent", ":slot"),
+(gt, ":item_id", 0),
+(item_get_type, ":item_type", ":item_id"),
+(this_or_next|eq, ":item_type", itp_type_arrows),
+(this_or_next|eq, ":item_type", itp_type_bolts),
+(this_or_next|eq, ":item_type", itp_type_thrown),
+(eq, ":item_type", itp_type_bullets),
+(agent_set_ammo, ":player_agent", ":item_id", 99),
+(try_end),
+]),
+
+  # 4. No Reload
+  # (0.1, 0, 0, [
+  #   (eq, "$g_cheat_no_reload", 1),
+  #   (neg|game_key_is_down, gk_attack), # Nicht waehrend des Zielens unterbrechen
+  # ], [
+  #   (get_player_agent_no, ":player_agent"),
+  #   (ge, ":player_agent", 0),
+  #   (agent_is_alive, ":player_agent"),
+  #   (agent_get_wielded_item, ":weapon_id", ":player_agent", 0),
+  #   (gt, ":weapon_id", 0),
+  #   (item_get_type, ":item_type", ":weapon_id"),
+  #   (this_or_next|eq, ":item_type", itp_type_crossbow),
+  #   (this_or_next|eq, ":item_type", itp_type_pistol),
+  #   (eq, ":item_type", itp_type_musket),
+  #   (agent_get_ammo, ":cur_ammo", ":player_agent", 0),
+  #   (eq, ":cur_ammo", 0), # Nur wenn Kammer leer ist!
+  #   (try_for_range, ":slot", 0, 4),
+  #     (agent_get_item_slot, ":slot_item", ":player_agent", ":slot"),
+  #     (eq, ":slot_item", ":weapon_id"),
+  #     (agent_unequip_item, ":player_agent", ":weapon_id", ":slot"),
+  #     (agent_equip_item, ":player_agent", ":weapon_id", ":slot"),
+  #     (agent_set_wielded_item, ":player_agent", ":weapon_id"),
+  #   (try_end),
+  # ]),
+
+
+
+  # 5. Hotkey 'K' in battle opens in battle cheat overlay
+  (0, 0, 0.5, [
+    (key_clicked, key_k),
+    (neg|is_presentation_active, "prsnt_custom_battle_cheats"),
+    (neg|is_presentation_active, "prsnt_battle"),
+  ], [
+    (start_presentation, "prsnt_custom_battle_cheats"),
+  ]),
+
+    # 5b. On leaving battle (Tab) closing overlay guaranteed
+  (ti_on_leave_area, 0, 0, [], [
+    (try_begin),
+      (is_presentation_active, "prsnt_custom_battle_cheats"),
+      (presentation_set_duration, 0),
+    (try_end),
+  ]),
+
+  # 6. Running Speed (updates the speed modifier every half second)
+  (0.5, 0, 0, [], [
+    (get_player_agent_no, ":player_agent"),
+    (ge, ":player_agent", 0),
+    (agent_is_alive, ":player_agent"),
+    (try_begin),
+      (le, "$g_cheat_speed_mult", 0),
+      (assign, "$g_cheat_speed_mult", 100),
+    (try_end),
+    (agent_set_speed_modifier, ":player_agent", "$g_cheat_speed_mult"),
+    (agent_get_horse, ":horse", ":player_agent"),
+    (try_begin),
+      (ge, ":horse", 0),
+      (agent_set_speed_modifier, ":horse", "$g_cheat_speed_mult"),
+      (agent_set_horse_speed_factor, ":horse", "$g_cheat_speed_mult"),
+    (try_end),
+  ]),
+
+  # 7. Jetpack mode (lifts player as long as space is held down, with different strengths depending on the cheat mode)
+#  (0, 0, 0, [
+#     (gt, "$g_cheat_super_jump", 0),
+#     (game_key_is_down, gk_jump),
+#   ], [
+#     (get_player_agent_no, ":player_agent"),
+#     (ge, ":player_agent", 0),
+#     (agent_is_alive, ":player_agent"),
+#     (agent_get_horse, ":horse", ":player_agent"),
+#     (lt, ":horse", 0),
+#     (set_fixed_point_multiplier, 100),
+#     (agent_get_position, pos1, ":player_agent"),
+#     (try_begin),
+#       (eq, "$g_cheat_super_jump", 1),
+#       (position_move_z, pos1, 35, 1),
+#     (else_try),
+#       (eq, "$g_cheat_super_jump", 2),
+#       (position_move_z, pos1, 80, 1),
+#     (try_end),
+#     (agent_set_position, ":player_agent", pos1),
+#   ]),
+
+
+
+]
+
+
 mission_templates = [
   (
     "town_default",0,-1,
@@ -2417,7 +2584,7 @@ mission_templates = [
       common_battle_order_panel,
       common_battle_order_panel_tick,
 
-    ],
+    ] + god_mode_triggers,
   ),
 
   (
@@ -2473,7 +2640,7 @@ mission_templates = [
       common_battle_order_panel,
       common_battle_order_panel_tick,
       
-    ],
+    ] + god_mode_triggers,
   ),
 
 
@@ -2570,7 +2737,7 @@ mission_templates = [
 ##          (store_mission_timer_a,reg(1)),(ge,reg(1),4),
 ##          (call_script, "script_battle_tactic_apply"),
 ##          ], []),
-    ],
+    ] + god_mode_triggers,
   ),
 
 
@@ -2792,7 +2959,7 @@ mission_templates = [
       common_battle_order_panel,
       common_battle_order_panel_tick,
       common_battle_inventory,
-    ],
+    ] + god_mode_triggers,
   ),
 
   (
@@ -2856,7 +3023,7 @@ mission_templates = [
       common_battle_order_panel,
       common_battle_order_panel_tick,
       common_battle_inventory,
-    ],
+    ] + god_mode_triggers,
   ),
 
   (
@@ -2955,7 +3122,7 @@ mission_templates = [
       common_battle_order_panel,
       common_battle_order_panel_tick,
       common_battle_inventory,
-    ],
+    ] + god_mode_triggers,
   ),
 
 
@@ -3037,7 +3204,7 @@ mission_templates = [
       common_siege_move_belfry,
       common_siege_rotate_belfry,
       common_siege_assign_men_to_belfry,
-    ],
+    ] + god_mode_triggers,
   ),
 
   (
@@ -3152,7 +3319,7 @@ mission_templates = [
 ##         (try_end),
 ##         ],
 ##       []),
-    ],
+    ] + god_mode_triggers,
   ),
   
 
@@ -15093,7 +15260,7 @@ mission_templates = [
          
          (finish_mission),
          ]),
-      ]),
+      ] + god_mode_triggers),
         
   (
 	"alley_fight", mtf_battle_mode,charge,
@@ -15260,7 +15427,7 @@ mission_templates = [
            (agent_set_hit_points, ":player_agent", 90),
          (try_end),                
        ]),
-     ]),
+     ] + god_mode_triggers),
      
   (
     "meeting_merchant",0,-1,
@@ -15395,7 +15562,7 @@ mission_templates = [
           (display_message, "str_cannot_leave_now"),
         (try_end),
       ], []),
-    ]),
+    ] +god_mode_triggers),
 
   (
     "town_fight",0,-1,
@@ -15656,7 +15823,7 @@ mission_templates = [
       [
         (display_message, "str_cannot_leave_now"),
       ], []),
-  ]),
+  ] + god_mode_triggers),
     
     (
     "multiplayer_duel",mtf_battle_mode,-1, #duel mode
