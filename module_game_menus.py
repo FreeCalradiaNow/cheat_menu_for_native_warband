@@ -14512,107 +14512,281 @@ game_menus = [
   ),
 
   
-  
-    ("custom_cheat_menu", 0,
-    "Turn cheats on and off/ add xp or money:^^\
-- Player god mode: {s1}^\
-- Horse god mode: {s2}^\
-- Party god mode: {s3}^\
-- Unbreakable shield: {s4}^\
-- Player stun off: {s5}^\
-- One hit kills: {s6}^\
-- Infinite ammo: {s7}",
+  # =====================================================================
+  # CUSTOM CHEAT MENU v1.1 (Savegame-kompatibel via $g_cheat_reserved_1..4)
+  # =====================================================================
+  ("custom_cheat_menu", 0,
+   "=== CHEAT SETTINGS (v1.1) ===^^Select a category below. All toggles start [OFF] by default.",
+   "none", [], [
+      ("open_cheat_combat", [], "1. Combat Cheats (God Mode, One-Hit, Ammo)", [
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("open_cheat_char", [], "2. Character, XP, Healing & Economy", [
+        (jump_to_menu, "mnu_custom_cheat_character"),
+      ]),
+      ("open_cheat_kingdom", [], "3. Renown, Morale & Kingdom Diplomacy", [
+        (jump_to_menu, "mnu_custom_cheat_kingdom"),
+      ]),
+      ("open_cheat_troops", [], "4. Recruit Troops (Recruits & Elite)", [
+        (jump_to_menu, "mnu_custom_cheat_troops"),
+      ]),
+      ("cheat_back", [], "Back to World Map", [
+        (change_screen_return),
+      ]),
+  ]),
 
-    "none",
-[
-(try_begin), (eq, "$g_cheat_god_player", 1),         (str_store_string, s1, "@[ON]"), (else_try), (str_store_string, s1, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_god_horse", 1),          (str_store_string, s2, "@[ON]"), (else_try), (str_store_string, s2, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_god_party", 1),          (str_store_string, s3, "@[ON]"), (else_try), (str_store_string, s3, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_unbreakable_shield", 1), (str_store_string, s4, "@[ON]"), (else_try), (str_store_string, s4, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_no_stun", 1),            (str_store_string, s5, "@[ON]"), (else_try), (str_store_string, s5, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_one_hit", 1),            (str_store_string, s6, "@[ON]"), (else_try), (str_store_string, s6, "@[OFF]"), (try_end),
-(try_begin), (eq, "$g_cheat_inf_ammo", 1),           (str_store_string, s7, "@[ON]"), (else_try), (str_store_string, s7, "@[OFF]"), (try_end),
-# (try_begin), (eq, "$g_cheat_no_reload", 1),          (str_store_string, s8, "@[ON]"), (else_try), (str_store_string, s8, "@[OFF]"), (try_end),
-],
-[
-("toggle_god_player", [], "Toggle player god mode", [
-(val_add, "$g_cheat_god_player", 1), (val_mod, "$g_cheat_god_player", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_god_horse", [], "Toggle horse god mode", [
-(val_add, "$g_cheat_god_horse", 1), (val_mod, "$g_cheat_god_horse", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_god_party", [], "Toggle party god mode", [
-(val_add, "$g_cheat_god_party", 1), (val_mod, "$g_cheat_god_party", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_unbreakable_shield", [], "Toggle unbreakable shield", [
-(val_add, "$g_cheat_unbreakable_shield", 1), (val_mod, "$g_cheat_unbreakable_shield", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_no_stun", [], "Toggle player stun", [
-(val_add, "$g_cheat_no_stun", 1), (val_mod, "$g_cheat_no_stun", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_one_hit", [], "Toggle one hit kills", [
-(val_add, "$g_cheat_one_hit", 1), (val_mod, "$g_cheat_one_hit", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("toggle_inf_ammo", [], "Toggle infinite ammo", [
-(val_add, "$g_cheat_inf_ammo", 1), (val_mod, "$g_cheat_inf_ammo", 2),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-# ("toggle_no_reload", [], "Toggle no reload", [
-# (val_add, "$g_cheat_no_reload", 1), (val_mod, "$g_cheat_no_reload", 2),
-# (jump_to_menu, "mnu_custom_cheat_menu"),
-# ]),
-("toggle_all_cheats", [], "Toggle all cheats (All ON / All OFF)", [
-(try_begin),
-(eq, "$g_cheat_god_player", 1),
-(assign, ":new_state", 0),
-(else_try),
-(assign, ":new_state", 1),
-(try_end),
-(assign, "$g_cheat_god_player", ":new_state"),
-(assign, "$g_cheat_god_horse", ":new_state"),
-(assign, "$g_cheat_god_party", ":new_state"),
-(assign, "$g_cheat_unbreakable_shield", ":new_state"),
-(assign, "$g_cheat_no_stun", ":new_state"),
-(assign, "$g_cheat_one_hit", ":new_state"),
-(assign, "$g_cheat_inf_ammo", ":new_state"),
-# (assign, "$g_cheat_no_reload", ":new_state"),
+  # --- SUBMENU 1: COMBAT CHEATS ---
+  ("custom_cheat_combat", 0,
+   "=== COMBAT CHEATS ===^^"
+   "- Player God Mode: {s1}^"
+   "- Horse God Mode: {s2}^"
+   "- Party God Mode: {s3}^"
+   "- Unbreakable Shield: {s4}^"
+   "- Player Stun Immunity: {s5}^"
+   "- One-Hit-Kills: {s6}^"
+   "- Infinite Ammo (Player): {s7}^"
+   "- Infinite Ammo (Party & Companions): {s8}",
+   "none", [
+      (try_begin), (eq, "$g_cheat_god_player", 1), (str_store_string, s1, "@[ON]"), (else_try), (str_store_string, s1, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_god_horse", 1), (str_store_string, s2, "@[ON]"), (else_try), (str_store_string, s2, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_god_party", 1), (str_store_string, s3, "@[ON]"), (else_try), (str_store_string, s3, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_unbreakable_shield", 1), (str_store_string, s4, "@[ON]"), (else_try), (str_store_string, s4, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_no_stun", 1), (str_store_string, s5, "@[ON]"), (else_try), (str_store_string, s5, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_one_hit", 1), (str_store_string, s6, "@[ON]"), (else_try), (str_store_string, s6, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_inf_ammo", 1), (str_store_string, s7, "@[ON]"), (else_try), (str_store_string, s7, "@[OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_reserved_1", 1), (str_store_string, s8, "@[ON]"), (else_try), (str_store_string, s8, "@[OFF]"), (try_end),
+   ], [
+      ("toggle_god_player", [], "Toggle Player God Mode", [
+        (val_add, "$g_cheat_god_player", 1), (val_mod, "$g_cheat_god_player", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_god_horse", [], "Toggle Horse God Mode", [
+        (val_add, "$g_cheat_god_horse", 1), (val_mod, "$g_cheat_god_horse", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_god_party", [], "Toggle Party God Mode", [
+        (val_add, "$g_cheat_god_party", 1), (val_mod, "$g_cheat_god_party", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_shield", [], "Toggle Unbreakable Shield", [
+        (val_add, "$g_cheat_unbreakable_shield", 1), (val_mod, "$g_cheat_unbreakable_shield", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_no_stun", [], "Toggle Player Stun Immunity", [
+        (val_add, "$g_cheat_no_stun", 1), (val_mod, "$g_cheat_no_stun", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_one_hit", [], "Toggle One-Hit-Kills", [
+        (val_add, "$g_cheat_one_hit", 1), (val_mod, "$g_cheat_one_hit", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_inf_ammo", [], "Toggle Infinite Ammo (Player)", [
+        (val_add, "$g_cheat_inf_ammo", 1), (val_mod, "$g_cheat_inf_ammo", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_party_ammo", [], "Toggle Infinite Ammo (Party & Companions)", [
+        (val_add, "$g_cheat_reserved_1", 1), (val_mod, "$g_cheat_reserved_1", 2),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("toggle_all_cheats", [], "Toggle ALL Combat Cheats ON / OFF", [
+        (assign, ":new_state", 1),
+        (try_begin), (eq, "$g_cheat_god_player", 1), (assign, ":new_state", 0), (try_end),
+        (assign, "$g_cheat_god_player", ":new_state"),
+        (assign, "$g_cheat_god_horse", ":new_state"),
+        (assign, "$g_cheat_god_party", ":new_state"),
+        (assign, "$g_cheat_unbreakable_shield", ":new_state"),
+        (assign, "$g_cheat_no_stun", ":new_state"),
+        (assign, "$g_cheat_one_hit", ":new_state"),
+        (assign, "$g_cheat_inf_ammo", ":new_state"),
+        (assign, "$g_cheat_reserved_1", ":new_state"),
+        (jump_to_menu, "mnu_custom_cheat_combat"),
+      ]),
+      ("back_to_cheat_main", [], "Back to Cheat Categories", [
+        (jump_to_menu, "mnu_custom_cheat_menu"),
+      ]),
+  ]),
 
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("cheat_add_gold", [], "Add 10.000 Denars", [
-(troop_add_gold, "trp_player", 10000),
-(display_message, "@+10.000 Denars received!", 0xFF00FF00),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("cheat_add_companion_xp", [], "Add +5.000 XP to all companions", [
-(party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
-(try_for_range, ":stack_no", 1, ":num_stacks"), # 0 is player, so we start from 1
-(party_stack_get_troop_id, ":troop_id", "p_main_party", ":stack_no"),
-(troop_is_hero, ":troop_id"),
-(add_xp_to_troop, 5000, ":troop_id"),
-(try_end),
-(display_message, "@All companions in the party have received +5.000 XP!", 0xFF00FF00),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("cheat_add_party_xp", [], "Add 5.000 XP to all party troops", [
-(party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
-(try_for_range, ":stack_no", 1, ":num_stacks"),
-(party_add_xp_to_stack, "p_main_party", ":stack_no", 5000),
-(try_end),
-(display_message, "@All troops in the party have received +5.000 XP!", 0xFF00FF00),
-(jump_to_menu, "mnu_custom_cheat_menu"),
-]),
-("cheat_menu_back", [], "Back to map.", [
-(change_screen_return),
-]),
-]
-),
+  # --- SUBMENU 2: CHARACTER, XP, HEALING & ECONOMY ---
+  ("custom_cheat_character", 0,
+   "=== CHARACTER, XP, HEALING & ECONOMY ===^^Instant boosts for your character, party, and inventory.",
+   "none", [], [
+      ("add_denars_10k", [], "Add +10,000 Denars", [
+        (troop_add_gold, "trp_player", 10000),
+        (display_message, "@Added 10,000 Denars.", 0xFF00FF00),
+      ]),
+      ("add_player_xp_10k", [], "Add +10,000 Player XP", [
+        (add_xp_to_troop, 10000, "trp_player"),
+        (display_message, "@Added 10,000 XP to Player.", 0xFF00FF00),
+      ]),
+      ("add_party_xp_5k", [], "Add +5,000 XP to Party Troops", [
+        (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
+        (try_for_range, ":i_stack", 0, ":num_stacks"),
+          (party_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
+          (neg|troop_is_hero, ":troop_id"),
+          (party_stack_get_size, ":stack_size", "p_main_party", ":i_stack"),
+          (store_mul, ":total_xp", 5000, ":stack_size"),
+          (party_add_xp_to_stack, "p_main_party", ":i_stack", ":total_xp"),
+        (try_end),
+        (display_message, "@Added 5,000 XP per soldier to Party Troops.", 0xFF00FF00),
+      ]),
+      ("add_comp_xp_5k", [], "Add +5,000 XP to Companions", [
+        (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
+        (try_for_range, ":i_stack", 0, ":num_stacks"),
+          (party_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
+          (troop_is_hero, ":troop_id"),
+          (neq, ":troop_id", "trp_player"),
+          (add_xp_to_troop, 5000, ":troop_id"),
+        (try_end),
+        (display_message, "@Added 5,000 XP to all Companions.", 0xFF00FF00),
+      ]),
+      ("add_attr_skill_5", [], "Add +2 to All Attributes & +20 Weapon Points", [
+        (troop_raise_attribute, "trp_player", ca_strength, 2),
+        (troop_raise_attribute, "trp_player", ca_agility, 2),
+        (troop_raise_attribute, "trp_player", ca_intelligence, 2),
+        (troop_raise_attribute, "trp_player", ca_charisma, 2),
+        (troop_add_proficiency_points, "trp_player", 20),
+        (display_message, "@Added +2 to all Attributes and +20 Weapon Points.", 0xFF00FF00),
+      ]),
+      ("add_prof_50", [], "Add +50 to All Weapon Proficiencies", [
+        (try_for_range, ":prof", 0, 6),
+          (troop_raise_proficiency_linear, "trp_player", ":prof", 50),
+        (try_end),
+        (display_message, "@Increased all Weapon Proficiencies by +50.", 0xFF00FF00),
+      ]),
+       ("heal_player_party", [], "Heal Player & Entire Party (100% HP)", [
+        (troop_set_health, "trp_player", 100),
+        (party_get_num_companion_stacks, ":num_stacks", "p_main_party"),
+        (try_for_range, ":i_stack", 0, ":num_stacks"),
+          (party_stack_get_troop_id, ":troop_id", "p_main_party", ":i_stack"),
+          (try_begin),
+            (troop_is_hero, ":troop_id"),
+            (troop_set_health, ":troop_id", 100),
+          (else_try),
+            (party_stack_get_num_wounded, ":num_wounded", "p_main_party", ":i_stack"),
+            (gt, ":num_wounded", 0),
+            (val_mul, ":num_wounded", -1),
+            (party_wound_members, "p_main_party", ":troop_id", ":num_wounded"),
+          (try_end),
+        (try_end),
+        (display_message, "@Player, Companions, and all Troops fully healed!", 0xFF00FF00),
+      ]),
+      ("refill_food_variety", [], "Refill Food Variety (Bread, Meat, Cheese, Apples, Wine)", [
+        (troop_add_item, "trp_player", "itm_bread", 0),
+        (troop_add_item, "trp_player", "itm_dried_meat", 0),
+        (troop_add_item, "trp_player", "itm_cheese", 0),
+        (troop_add_item, "trp_player", "itm_apples", 0),
+        (troop_add_item, "trp_player", "itm_wine", 0),
+        (display_message, "@Added 5 food varieties to your inventory.", 0xFF00FF00),
+      ]),
+      ("give_butter", [], "Give Butter (+1 Stack of Butter)", [
+        (troop_add_item, "trp_player", "itm_butter", 0),
+        (display_message, "@Added Butter to your inventory. Praise Harlaus!", 0xFF00FF00),
+      ]),
+      ("max_inventory_space", [], "Maximize Inventory Space (Max Skill + Pack Horses)", [
+        (troop_raise_skill, "trp_player", "skl_inventory_management", 10),
+        (troop_add_item, "trp_player", "itm_sumpter_horse", 0),
+        (troop_add_item, "trp_player", "itm_sumpter_horse", 0),
+        (troop_add_item, "trp_player", "itm_sumpter_horse", 0),
+        (display_message, "@Inventory Management maxed out + 3 Pack Horses added!", 0xFF00FF00),
+      ]),
+      ("back_to_cheat_main_2", [], "Back to Cheat Categories", [
+        (jump_to_menu, "mnu_custom_cheat_menu"),
+      ]),
+  ]),
 
-  
+  # --- SUBMENU 3: RENOWN, MORALE & DIPLOMACY ---
+  ("custom_cheat_kingdom", 0,
+   "=== RENOWN, MORALE & DIPLOMACY ===^^"
+   "- Always Max Party Morale (100): {s1}",
+   "none", [
+      (try_begin), (eq, "$g_cheat_reserved_2", 1), (str_store_string, s1, "@[ON]"), (else_try), (str_store_string, s1, "@[OFF]"), (try_end),
+   ], [
+      ("toggle_max_morale", [], "Toggle Always Max Party Morale", [
+        (val_add, "$g_cheat_reserved_2", 1), (val_mod, "$g_cheat_reserved_2", 2),
+        (try_begin), (eq, "$g_cheat_reserved_2", 1), (party_set_morale, "p_main_party", 100), (try_end),
+        (jump_to_menu, "mnu_custom_cheat_kingdom"),
+      ]),
+      ("add_renown_200", [], "Add +200 Renown (increases Party Size Limit)", [
+        (call_script, "script_change_troop_renown", "trp_player", 200),
+        (display_message, "@Added +200 Renown.", 0xFF00FF00),
+      ]),
+      ("add_honor_rtr", [], "Add +50 Honor & +30 Right to Rule", [
+        (call_script, "script_change_player_honor", 50),
+        (val_add, "$player_right_to_rule", 30),
+        (display_message, "@Added +50 Honor and +30 Right to Rule.", 0xFF00FF00),
+      ]),
+      ("peace_all_factions", [], "Make Peace & +30 Relation with All Kingdoms", [
+        (try_for_range, ":faction_id", kingdoms_begin, kingdoms_end),
+          (store_relation, ":cur_rel", "fac_player_supporters_faction", ":faction_id"),
+          (try_begin),
+            (lt, ":cur_rel", 0),
+            (call_script, "script_make_kingdom_hostile_to_player", ":faction_id", -1),
+          (try_end),
+          (call_script, "script_change_player_relation_with_faction", ":faction_id", 30),
+        (try_end),
+        (display_message, "@Peace restored and +30 Relation gained with all Kingdoms!", 0xFF00FF00),
+      ]),
+      ("back_to_cheat_main_3", [], "Back to Cheat Categories", [
+        (jump_to_menu, "mnu_custom_cheat_menu"),
+      ]),
+  ]),
+
+
+#--- SUBMENU 4: RECRUIT TROOPS (RECRUITS & ELITE) ---
+
+("custom_cheat_troops", 0,
+"=== RECRUIT TROOPS ===^^Add +10 Recruits or +10 Top-Tier Elite Troops of any faction directly to your party.",
+"none", [], [
+("rec_swadia_low", [], "Swadia: +10 Swadian Recruits", [
+(party_add_members, "p_main_party", "trp_swadian_recruit", 10),
+(display_message, "@Added 10 Swadian Recruits.", 0xFF00FF00),
+]),
+("rec_swadia_high", [], "Swadia: +10 Swadian Knights (Elite)", [
+(party_add_members, "p_main_party", "trp_swadian_knight", 10),
+(display_message, "@Added 10 Swadian Knights.", 0xFF00FF00),
+]),
+("rec_vaegir_low", [], "Vaegirs: +10 Vaegir Recruits", [
+(party_add_members, "p_main_party", "trp_vaegir_recruit", 10),
+(display_message, "@Added 10 Vaegir Recruits.", 0xFF00FF00),
+]),
+("rec_vaegir_high", [], "Vaegirs: +10 Vaegir Knights (Elite)", [
+(party_add_members, "p_main_party", "trp_vaegir_knight", 10),
+(display_message, "@Added 10 Vaegir Knights.", 0xFF00FF00),
+]),
+("rec_khergit_low", [], "Khergit: +10 Khergit Tribesmen", [
+(party_add_members, "p_main_party", "trp_khergit_tribesman", 10),
+(display_message, "@Added 10 Khergit Tribesmen.", 0xFF00FF00),
+]),
+("rec_khergit_high", [], "Khergit: +10 Khergit Lancers (Elite)", [
+(party_add_members, "p_main_party", "trp_khergit_lancer", 10),
+(display_message, "@Added 10 Khergit Lancers.", 0xFF00FF00),
+]),
+("rec_nord_low", [], "Nords: +10 Nord Recruits", [
+(party_add_members, "p_main_party", "trp_nord_recruit", 10),
+(display_message, "@Added 10 Nord Recruits.", 0xFF00FF00),
+]),
+("rec_nord_high", [], "Nords: +10 Nord Huscarls (Elite)", [
+(party_add_members, "p_main_party", "trp_nord_huscarl", 10),
+(display_message, "@Added 10 Nord Huscarls.", 0xFF00FF00),
+]),
+("rec_rhodok_low", [], "Rhodoks: +10 Rhodok Tribesmen", [
+(party_add_members, "p_main_party", "trp_rhodok_tribesman", 10),
+(display_message, "@Added 10 Rhodok Tribesmen.", 0xFF00FF00),
+]),
+("rec_rhodok_high", [], "Rhodoks: +10 Rhodok Sharpshooters (Elite)", [
+(party_add_members, "p_main_party", "trp_rhodok_sharpshooter", 10),
+(display_message, "@Added 10 Rhodok Sharpshooters.", 0xFF00FF00),
+]),
+("rec_sarranid_low", [], "Sarranids: +10 Sarranid Recruits", [
+(party_add_members, "p_main_party", "trp_sarranid_recruit", 10),
+(display_message, "@Added 10 Sarranid Recruits.", 0xFF00FF00),
+]),
+("rec_sarranid_high", [], "Sarranids: +10 Sarranid Mamlukes (Elite)", [
+(party_add_members, "p_main_party", "trp_sarranid_mamluke", 10),
+(display_message, "@Added 10 Sarranid Mamlukes.", 0xFF00FF00),
+]),
+("back_to_cheat_main_4", [], "Back to Cheat Categories", [
+(jump_to_menu, "mnu_custom_cheat_menu"),
+]),
+]),
 ]

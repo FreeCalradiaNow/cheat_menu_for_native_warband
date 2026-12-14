@@ -13620,115 +13620,95 @@ presentations = [
 
 
 #Cheat Menu
-  ("custom_battle_cheats", 0, 0, [
+    ("custom_battle_cheats", 0, 0, [
     (ti_on_presentation_load, [
       (presentation_set_duration, 999999),
       (set_fixed_point_multiplier, 1000),
-      #(mission_set_time_speed, 1), # Sets other agents speed to 1%
-      #(assign, "$cheat_mode", 1),
-      #(mission_set_time_speed, 0),
 
-            # Freeze all other agents in battle (real pause)
-      # (get_player_agent_no, ":player_agent"),
-      # (try_for_agents, ":agent"),
-      #   (neq, ":agent", ":player_agent"),
-      #   (agent_is_alive, ":agent"),
-      #   (agent_set_speed_limit, ":agent", 0),
-      # (try_end),
-
-      # half opaque black background (can be closed cleanly)
+      # Halbtransparenter schwarzer Hintergrund
       (create_mesh_overlay, reg0, "mesh_white_plane"),
       (overlay_set_color, reg0, 0x000000),
       (overlay_set_alpha, reg0, 0xBB),
       (position_set_x, pos1, 280),
-      (position_set_y, pos1, 120),
+      (position_set_y, pos1, 80),
       (overlay_set_position, reg0, pos1),
       (position_set_x, pos1, 22000),
-      (position_set_y, pos1, 29000),
+      (position_set_y, pos1, 33000),
       (overlay_set_size, reg0, pos1),
 
-      # Title
-      (create_text_overlay, reg1, "@=== IN-BATTLE CHEAT MENU ===", tf_center_justify),
+      # Titel
+      (create_text_overlay, reg1, "@=== IN-BATTLE CHEAT MENU (v1.1) ===", tf_center_justify),
       (position_set_x, pos1, 500),
-      (position_set_y, pos1, 680),
+      (position_set_y, pos1, 690),
       (overlay_set_position, reg1, pos1),
 
       # 1. Player God Mode
       (try_begin), (eq, "$g_cheat_god_player", 1), (str_store_string, s1, "@Player God Mode: [ON]"), (else_try), (str_store_string, s1, "@Player God Mode: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_god_player", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 610),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 630),
       (overlay_set_position, "$g_btn_god_player", pos1),
-      
+
       # 2. Horse God Mode
       (try_begin), (eq, "$g_cheat_god_horse", 1), (str_store_string, s1, "@Horse God Mode: [ON]"), (else_try), (str_store_string, s1, "@Horse God Mode: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_god_horse", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 560),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 580),
       (overlay_set_position, "$g_btn_god_horse", pos1),
 
       # 3. Party God Mode
       (try_begin), (eq, "$g_cheat_god_party", 1), (str_store_string, s1, "@Party God Mode: [ON]"), (else_try), (str_store_string, s1, "@Party God Mode: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_god_party", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 510),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 530),
       (overlay_set_position, "$g_btn_god_party", pos1),
 
       # 4. Unbreakable Shield
       (try_begin), (eq, "$g_cheat_unbreakable_shield", 1), (str_store_string, s1, "@Unbreakable Shield: [ON]"), (else_try), (str_store_string, s1, "@Unbreakable Shield: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_shield", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 460),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 480),
       (overlay_set_position, "$g_btn_shield", pos1),
 
-      # 5. Player stun Off
+      # 5. Player Stun Off
       (try_begin), (eq, "$g_cheat_no_stun", 1), (str_store_string, s1, "@Player Stun Off: [ON]"), (else_try), (str_store_string, s1, "@Player Stun Off: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_no_stun", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 410),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 430),
       (overlay_set_position, "$g_btn_no_stun", pos1),
 
       # 6. One-Hit-Kills
-      (try_begin), (eq, "$g_cheat_one_hit", 1), (str_store_string, s1, "@One-Hit--Kills: [ON]"), (else_try), (str_store_string, s1, "@One-Hit-Kills: [OFF]"), (try_end),
+      (try_begin), (eq, "$g_cheat_one_hit", 1), (str_store_string, s1, "@One-Hit-Kills: [ON]"), (else_try), (str_store_string, s1, "@One-Hit-Kills: [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_one_hit", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 360),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 380),
       (overlay_set_position, "$g_btn_one_hit", pos1),
 
-      # 7. Infinite Ammo
-      (try_begin), (eq, "$g_cheat_inf_ammo", 1), (str_store_string, s1, "@Infinite Ammo: [ON]"), (else_try), (str_store_string, s1, "@Infinite Ammo: [OFF]"), (try_end),
+      # 7. Infinite Ammo (Player)
+      (try_begin), (eq, "$g_cheat_inf_ammo", 1), (str_store_string, s1, "@Infinite Ammo (Player): [ON]"), (else_try), (str_store_string, s1, "@Infinite Ammo (Player): [OFF]"), (try_end),
       (create_game_button_overlay, "$g_btn_inf_ammo", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 310),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 330),
       (overlay_set_position, "$g_btn_inf_ammo", pos1),
 
-      # 8. No Reload
-      # (try_begin), (eq, "$g_cheat_no_reload", 1), (str_store_string, s1, "@No Reload: [ON]"), (else_try), (str_store_string, s1, "@No Reload: [OFF]"), (try_end),
-      # (create_game_button_overlay, "$g_btn_no_reload", s1),
-      #  (position_set_x, pos1, 500), (position_set_y, pos1, 260),
-      #  (overlay_set_position, "$g_btn_no_reload", pos1),
+      # 8. Infinite Ammo (Party & Companions) -> $g_cheat_reserved_3
+      (try_begin), (eq, "$g_cheat_reserved_1", 1), (str_store_string, s1, "@Infinite Ammo (Party): [ON]"), (else_try), (str_store_string, s1, "@Infinite Ammo (Party): [OFF]"), (try_end),
+      (create_game_button_overlay, "$g_cheat_reserved_3", s1),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 280),
+      (overlay_set_position, "$g_cheat_reserved_3", pos1),
 
-
-           # 9. Running & Riding Speed Button
+      # 9. Running Speed Button
       (try_begin), (le, "$g_cheat_speed_mult", 0), (assign, "$g_cheat_speed_mult", 100), (try_end),
       (assign, reg2, "$g_cheat_speed_mult"),
-      (str_store_string, s1, "@Running speed: {reg2}%"),
+      (str_store_string, s1, "@Running speed (on foot): {reg2}%"),
       (create_game_button_overlay, "$g_btn_speed", s1),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 260),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 230),
       (overlay_set_position, "$g_btn_speed", pos1),
 
-      # 10. Jetpack Mode Button
-      # (try_begin),
-      #   (eq, "$g_cheat_super_jump", 1), (str_store_string, s1, "@Jetpack mode: [soft]"),
-      # (else_try),
-      #   (eq, "$g_cheat_super_jump", 2), (str_store_string, s1, "@Jetpack mode: [strong]"),
-      # (else_try),
-      #   (str_store_string, s1, "@Jetpack mode: [OFF]"),
-      # (try_end),
-      # (create_game_button_overlay, "$g_btn_jump", s1),
-      # (position_set_x, pos1, 500), (position_set_y, pos1, 170),
-      # (overlay_set_position, "$g_btn_jump", pos1),
+      # 10. Kill All Enemies (Stuck Siege Bots Fix) -> $g_cheat_reserved_4
+      (create_game_button_overlay, "$g_cheat_reserved_4", "@Kill All Enemies (Instant Win)"),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 175),
+      (overlay_set_position, "$g_cheat_reserved_4", pos1),
 
-    # 11. Close Button
+      # 11. Close Button
       (create_game_button_overlay, "$g_btn_close", "@Close (Back to Battle)"),
-      (position_set_x, pos1, 500), (position_set_y, pos1, 190),
+      (position_set_x, pos1, 500), (position_set_y, pos1, 115),
       (overlay_set_position, "$g_btn_close", pos1),
     ]),
 
-    # After 300ms, pressing K, Backspace or ESC closes the window cleanly
     (ti_on_presentation_run, [
       (store_trigger_param_1, ":cur_time"),
       (gt, ":cur_time", 300),
@@ -13743,12 +13723,12 @@ presentations = [
       (try_begin),
         (eq, ":object", "$g_btn_god_player"),
         (val_add, "$g_cheat_god_player", 1), (val_mod, "$g_cheat_god_player", 2),
-        (try_begin), (eq, "$g_cheat_god_player", 1), (str_store_string, s1, "@Player god mode: [ON]"), (else_try), (str_store_string, s1, "@Player god mode: [OFF]"), (try_end),
+        (try_begin), (eq, "$g_cheat_god_player", 1), (str_store_string, s1, "@Player God Mode: [ON]"), (else_try), (str_store_string, s1, "@Player God Mode: [OFF]"), (try_end),
         (overlay_set_text, "$g_btn_god_player", s1),
       (else_try),
         (eq, ":object", "$g_btn_god_horse"),
         (val_add, "$g_cheat_god_horse", 1), (val_mod, "$g_cheat_god_horse", 2),
-        (try_begin), (eq, "$g_cheat_god_horse", 1), (str_store_string, s1, "@Horse god mode: [ON]"), (else_try), (str_store_string, s1, "@Horse god mode: [OFF]"), (try_end),
+        (try_begin), (eq, "$g_cheat_god_horse", 1), (str_store_string, s1, "@Horse God Mode: [ON]"), (else_try), (str_store_string, s1, "@Horse God Mode: [OFF]"), (try_end),
         (overlay_set_text, "$g_btn_god_horse", s1),
       (else_try),
         (eq, ":object", "$g_btn_god_party"),
@@ -13758,12 +13738,12 @@ presentations = [
       (else_try),
         (eq, ":object", "$g_btn_shield"),
         (val_add, "$g_cheat_unbreakable_shield", 1), (val_mod, "$g_cheat_unbreakable_shield", 2),
-        (try_begin), (eq, "$g_cheat_unbreakable_shield", 1), (str_store_string, s1, "@Unbreakable Shield: [ON]"), (else_try), (str_store_string, s1, "@Unbreakable shield: [OFF]"), (try_end),
+        (try_begin), (eq, "$g_cheat_unbreakable_shield", 1), (str_store_string, s1, "@Unbreakable Shield: [ON]"), (else_try), (str_store_string, s1, "@Unbreakable Shield: [OFF]"), (try_end),
         (overlay_set_text, "$g_btn_shield", s1),
       (else_try),
         (eq, ":object", "$g_btn_no_stun"),
         (val_add, "$g_cheat_no_stun", 1), (val_mod, "$g_cheat_no_stun", 2),
-        (try_begin), (eq, "$g_cheat_no_stun", 1), (str_store_string, s1, "@Player stun immunity: [ON]"), (else_try), (str_store_string, s1, "@Player stun immunity: [OFF]"), (try_end),
+        (try_begin), (eq, "$g_cheat_no_stun", 1), (str_store_string, s1, "@Player Stun Off: [ON]"), (else_try), (str_store_string, s1, "@Player Stun Off: [OFF]"), (try_end),
         (overlay_set_text, "$g_btn_no_stun", s1),
       (else_try),
         (eq, ":object", "$g_btn_one_hit"),
@@ -13773,14 +13753,14 @@ presentations = [
       (else_try),
         (eq, ":object", "$g_btn_inf_ammo"),
         (val_add, "$g_cheat_inf_ammo", 1), (val_mod, "$g_cheat_inf_ammo", 2),
-        (try_begin), (eq, "$g_cheat_inf_ammo", 1), (str_store_string, s1, "@Infinite ammo: [ON]"), (else_try), (str_store_string, s1, "@Infinite ammo: [OFF]"), (try_end),
+        (try_begin), (eq, "$g_cheat_inf_ammo", 1), (str_store_string, s1, "@Infinite Ammo (Player): [ON]"), (else_try), (str_store_string, s1, "@Infinite Ammo (Player): [OFF]"), (try_end),
         (overlay_set_text, "$g_btn_inf_ammo", s1),
       (else_try),
-      #   (eq, ":object", "$g_btn_no_reload"),
-      #   (val_add, "$g_cheat_no_reload", 1), (val_mod, "$g_cheat_no_reload", 2),
-      #   (try_begin), (eq, "$g_cheat_no_reload", 1), (str_store_string, s1, "@No Reload: [ON]"), (else_try), (str_store_string, s1, "@No Reload: [OFF]"), (try_end),
-      #   (overlay_set_text, "$g_btn_no_reload", s1),
-      # (else_try),
+        (eq, ":object", "$g_cheat_reserved_3"),
+        (val_add, "$g_cheat_reserved_1", 1), (val_mod, "$g_cheat_reserved_1", 2),
+        (try_begin), (eq, "$g_cheat_reserved_1", 1), (str_store_string, s1, "@Infinite Ammo (Party): [ON]"), (else_try), (str_store_string, s1, "@Infinite Ammo (Party): [OFF]"), (try_end),
+        (overlay_set_text, "$g_cheat_reserved_3", s1),
+      (else_try),
         (eq, ":object", "$g_btn_speed"),
         (try_begin),
           (eq, "$g_cheat_speed_mult", 100), (assign, "$g_cheat_speed_mult", 150),
@@ -13792,30 +13772,24 @@ presentations = [
           (assign, "$g_cheat_speed_mult", 100),
         (try_end),
         (assign, reg2, "$g_cheat_speed_mult"),
-        (str_store_string, s1, "@Running speed: {reg2}%"),
+        (str_store_string, s1, "@Running speed (on foot): {reg2}%"),
         (overlay_set_text, "$g_btn_speed", s1),
       (else_try),
-      #   (eq, ":object", "$g_btn_jump"),
-      #   (val_add, "$g_cheat_super_jump", 1), (val_mod, "$g_cheat_super_jump", 3),
-      #   (try_begin),
-      #     (eq, "$g_cheat_super_jump", 1), (str_store_string, s1, "@Jetpack mode: [soft]"),
-      #   (else_try),
-      #     (eq, "$g_cheat_super_jump", 2), (str_store_string, s1, "@Jetpack mode: [strong]"),
-      #   (else_try),
-      #     (str_store_string, s1, "@Jetpack mode: [OFF]"),
-      #   (try_end),
-      #   (overlay_set_text, "$g_btn_jump", s1),
-      # (else_try),
+        (eq, ":object", "$g_cheat_reserved_4"),
+        (get_player_agent_no, ":player_agent"),
+        (try_for_agents, ":agent"),
+          (agent_is_alive, ":agent"),
+          (agent_is_human, ":agent"),
+          (neg|agent_is_ally, ":agent"),
+          (agent_deliver_damage_to_agent, ":player_agent", ":agent", 9999),
+        (try_end),
+        (presentation_set_duration, 0),
+      (else_try),
         (eq, ":object", "$g_btn_close"),
-        # (try_for_agents, ":agent"),
-        #   (agent_is_alive, ":agent"),
-        #   (agent_set_speed_limit, ":agent", 100),
-        # (try_end),
-        #(mission_set_time_speed, 100),
         (presentation_set_duration, 0),
       (try_end),
     ]),
-    ]),
+  ]),
 
 
 

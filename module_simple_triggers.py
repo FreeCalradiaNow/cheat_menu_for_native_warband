@@ -4060,4 +4060,9 @@ simple_triggers = [
     (jump_to_menu, "mnu_custom_cheat_menu"),
   ]),
 
+  # Always Max Party Morale ($g_cheat_reserved_2)
+  (2, [
+    (eq, "$g_cheat_reserved_2", 1),
+    (party_set_morale, "p_main_party", 100),
+  ]),
 ]
